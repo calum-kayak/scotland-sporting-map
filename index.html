@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scotland Sporting Hubs</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <style>
+        body { margin: 0; }
+        #map { height: 100vh; }
+        .title {
+            position: absolute;
+            top: 10px;
+            left: 50px;
+            background: white;
+            padding: 10px;
+            font-weight: bold;
+            z-index: 1000;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="title">
+    Scotland Sporting Hubs<br>
+    <small>Sailing & Kayaking Network</small>
+</div>
+
+<div id="map"></div>
+
+<script>
+    var map = L.map('map').setView([56.5, -4.5], 6);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    // Layer groups
+    var national = L.layerGroup();
+    var regional = L.layerGroup();
+
+    // National hubs
+    [
+        ["Stranraer", 54.90, -5.03],
+        ["Largs", 55.79, -4.86],
+        ["Tay Estuary", 56.46, -2.97]
+    ].forEach(hub => {
+        L.circle(hub.slice(1), {
+            radius: 20000,
+            fillOpacity: 0.5
+        }).bindPopup("<b>" + hub[0] + "</b><br>National Hub")
+          .addTo(national);
+    });
+
+    // Regional hubs
+    [
+        ["Loch Lomond", 56.08, -4.60],
+        ["Oban", 56.41, -5.47],
+        ["Inverness", 57.48, -4.22],
+        ["Aberdeen", 57.15, -2.09],
+        ["Edinburgh", 55.95, -3.19]
+    ].forEach(hub => {
+        L.circleMarker(hub.slice(1), {
+            radius: 8,
+            fillOpacity: 0.7
+        }).bindPopup("<b>" + hub[0] + "</b><br>Regional Hub")
+          .addTo(regional);
+    });
+
+    // Add layers
+    national.addTo(map);
+    regional.addTo(map);
+
+    // Controls
+    L.control.layers(null, {
+        "National Hubs": national,
+        "Regional Hubs": regional
+    }).addTo(map);
+
+</script>
+
+</body>
+</html>
